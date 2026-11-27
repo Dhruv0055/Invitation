@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+:root {
+  --color-ivory: #F5EFE6;
+  --color-burgundy: #721F32;
+  --color-gold: #B49665;
+  --color-muted-rose: #C99898;
+  --color-espresso: #302720;
+  --color-deep-burgundy: #501424;
+
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-script: 'Pinyon Script', cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-ivory);
+    color: var(--color-espresso);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-ivory);
+    color: var(--color-espresso);
+    overflow-x: hidden;
+    min-height: 100dvh;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+}
+
+/* Typography Helpers */
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-functional {
+  font-family: var(--font-sans);
+}
+
+.font-handwritten {
+  font-family: var(--font-script);
+}
+
+/* Handmade Cotton-Rag Paper Texture */
+.paper-surface {
+  background-color: var(--color-ivory);
+  background-image:
+    radial-gradient(ellipse at 50% 35%, rgba(255, 252, 247, 0.55) 0%, rgba(235, 224, 208, 0.4) 70%, rgba(218, 203, 184, 0.52) 100%);
+  position: relative;
+}
+
+.paper-grain-overlay {
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.25 0 0 0 0 0.19 0 0 0 0 0.14 0 0 0 0.055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)'/%3E%3C/svg%3E");
+  opacity: 0.85;
+  mix-blend-mode: multiply;
+}
+
+/* Burgundy Heavyweight Envelope Paper Texture */
+.burgundy-paper {
+  background-color: var(--color-burgundy);
+  background-image:
+    radial-gradient(circle at 30% 25%, rgba(140, 44, 66, 0.35) 0%, rgba(114, 31, 50, 0.2) 55%, rgba(80, 20, 36, 0.55) 100%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='envGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.12 0 0 0 0 0.02 0 0 0 0 0.04 0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23envGrain)'/%3E%3C/svg%3E");
+}
+
+/* Slightly imperfect deckled paper edge */
+.deckle-card {
+  box-shadow:
+    0 1px 2px rgba(48, 39, 32, 0.06),
+    0 12px 32px -12px rgba(48, 39, 32, 0.14),
+    inset 0 0 0 1px rgba(180, 150, 101, 0.22);
+}
+
+/* 3D Envelope Perspective */
+.envelope-stage {
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.envelope-flap-3d {
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.flap-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flap-face-back {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateX(180deg);
+}
+
+/* Subtle Wax Seal Pulse */
+@keyframes sealPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 6px 16px rgba(48, 12, 20, 0.38), 0 0 0 0 rgba(180, 150, 101, 0.28);
+  }
+  50% {
+    transform: scale(1.03);
+    box-shadow: 0 8px 20px rgba(48, 12, 20, 0.44), 0 0 0 7px rgba(180, 150, 101, 0);
+  }
+}
+
+.wax-seal-attention {
+  animation: sealPulse 2.8s ease-in-out infinite;
+}
+
+/* Scroll Indicator Gentle Motion */
+@keyframes gentleScrollLine {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 0;
+  }
+  40% {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 1;
+  }
+  80% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+    opacity: 0.7;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    opacity: 0;
+  }
+}
+
+.scroll-cue-line {
+  animation: gentleScrollLine 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* Safe area padding for mobile Safari & Chrome */
+.safe-area-inset {
+  padding-top: max(1rem, env(safe-area-inset-top));
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .wax-seal-attention,
+  .scroll-cue-line,
+  .ambient-light-wash {
+    animation: none !important;
+  }
+}
+
+/* Warm Sunlit / Candlelight Ambient Drift */
+@keyframes ambientLightDrift {
+  0% {
+    transform: translate3d(-2%, -2%, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(2.5%, 2%, 0) scale(1.04);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(-2%, -2%, 0) scale(1);
+    opacity: 0.55;
+  }
+}
+
+.ambient-light-wash {
+  background:
+    radial-gradient(circle at 28% 25%, rgba(255, 249, 238, 0.72) 0%, transparent 48%),
+    radial-gradient(circle at 74% 68%, rgba(180, 150, 101, 0.11) 0%, transparent 52%),
+    radial-gradient(circle at 50% 85%, rgba(201, 152, 152, 0.08) 0%, transparent 45%);
+  animation: ambientLightDrift 18s ease-in-out infinite;
+  will-change: transform, opacity;
+}
